@@ -90,6 +90,7 @@ ul{
 .hero {
   min-height: 100vh;
   display: flex;
+  justify-content: baseline;
   align-items: center;
   padding: 8rem 4rem 4rem;
   position: relative;
@@ -149,6 +150,9 @@ ul{
 .hero__name {
   font-family: var(--font-display);
   font-size: clamp(4rem, 10vw, 8rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.03em;
@@ -164,8 +168,10 @@ ul{
 .hero__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 1rem;
   margin-bottom: 1.5rem;
+  align-items: baseline;
+
 }
 
 .tag {

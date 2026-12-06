@@ -37,7 +37,7 @@ const PROJECTS = [
   },
   {
     id: 2,
-    name: "FlowFix - JAN 26 <-> MAY 26",
+    name: "FlowFix",
     //update w details
     description: "Architected along with group members a scalable full-stack system for a capstone group project, selecting React.js, Node.js, NoSQL, and an external AI/ML API to support growth and modular extensibility • Established a GitHub Actions CI/CD pipeline from prototype through final release, automating testing and deployment to GitHub Pages on every push to main and enabling consistent incremental feature delivery",
     github: "https://github.com/Leilamoumou/flowfix-capstone",
@@ -46,7 +46,7 @@ const PROJECTS = [
   }
    ,{
     id: 3,
-    name: "Empire Mimikatz Kerberos Attack Forensics | CodePath CYB102 Capstone	- JULY 26",
+    name: "Empire Mimikatz Kerberos Attack Forensics - JULY 25",
     //update w details
     description: "Conducted forensic analysis of an Empire/Mimikatz Kerberos credential harvesting attack, analyzing 2,480 network events in Splunk to identify C2 patterns, detect DCSync/DRSUAPI abuse across 4 compromised workstations, and map TTPs to MITRE ATT&CK framework (T1558.003, T1078, T1071.001).",
    //need to properly link the material.
@@ -54,48 +54,12 @@ const PROJECTS = [
     tag: ["CodePath","Wireshark","Splunk","Catalyst", "Virus Total"],
     color: '#FF3CAC'
   },
-   {
-    id: 4,
-    name: "Hangman - FEB 26'",
-    //update w details
-    description: "streamlining workflows, updating description soon.",
-    github: "https://github.com/Leilamoumou/Hangman",
-    tag: ["Capstone","HTML","CSS"],
-    color: '#3cb4ff'
-  },
-  {
-    id: 5,
-    name: "CunyFriends - SEP 25 <-> DEC 25",
-    description: "class project",
-    github:"https://github.com/Leilamoumou/cuny-friends-csci405 ",
-    tag:["GitHub Actions","React Native","CI/CD"],
-    color:'#FF3CAC'
-  }
-  
   
 ]
 
 const CURRENT=[
   {
-    id: 2,
-    name: "FlowFix - JAN 26 <-> MAY 26",
-    //update w details
-    description: "Architected along with group members a scalable full-stack system for a capstone group project, selecting React.js, Node.js, NoSQL, and an external AI/ML API to support growth and modular extensibility • Established a GitHub Actions CI/CD pipeline from prototype through final release, automating testing and deployment to GitHub Pages on every push to main and enabling consistent incremental feature delivery",
-    github: "https://github.com/Leilamoumou/flowfix-capstone",
-    tag: ["Capstone","CI/CD","HTML","CSS","Javascript","Firebase","Firestore","NoSQL","GEMINI API"],
-    color: '#3cb4ff'
-  },
-    {
-    id: 2,
-    name: "Project GreenBean",
-    //update w details
-    description: "optimization coming soon!",
-    github: "https://github.com/Leilamoumou/greenbean",
-    tag: "Personal Project",
-    color: '#ff00a6'
-  },
-  {
-    id: 3,
+    id: 1,
     name: "MeowCode",
     //update w details
     description: "a personal project i am looking forward to updating on!!",
@@ -137,21 +101,17 @@ function Hero(){
       <div className= "hero__bg-blob blob3"/>
 
       <div className="hero__content">
-        <p className= "hero__greeting">Greetings ₍⸍⸌̣ʷ̣̫⸍̣⸌₎</p>
         <h1 className= "hero__name">
         
-          Leila<br />
-          <span className="hero__name--accent">Moumou</span>
+          Leila Moumou <br />
           </h1>
           <div className="hero__tags">
-            <span className="tag tag--pink">CS senior</span>
-            <span className="tag tag--pink">Math minor</span>
-            <span className="tag tag--pink">CodePath Tech Fellow</span>
+            <span className="tag tag--pink">Software Engineer</span>
+            <span className="tag tag--pink">CS '26 Grad</span>
           </div>
            <p className="hero__bio">
-                      Welcome to my portfolio site! As of Spring 26, I'm in my final semester of pursuing my Bachelor of Arts in Computer Science, along with a Math minor.
-                       I am currently a returning Tech Fellow for CodePath's Intermediate Cybersecurity course!
-
+                     As of Fall '26, I'm an AI-Native Software Engineer @ Accenture, and I'm
+                      currently working on a few of my personal projects in my free time!
         </p>
        
  <div className="hero__ctas">
