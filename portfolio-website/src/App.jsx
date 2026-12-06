@@ -1,123 +1,69 @@
 import { useState, useEffect } from "react"
-import './App.css'
-//import Navbar from './components/Navbar'
+import "./App.css"
+import {
+  HERO,
+  SECTIONS,
+  INTERESTS,
+  PROJECTS,
+  CURRENTLY,
+  CONTACT,
+  FOOTER,
+} from "./data/content"
 
+// Sections without content are hidden, along with their nav links.
+const VISIBLE = {
+  interests: INTERESTS.length > 0,
+  projects: PROJECTS.length > 0,
+  currently: CURRENTLY.items.length > 0,
+  contact: true,
+}
 
-const NAV_LINKS = [
-  {
-    href: '#about' , label: "About me"
-  },
-  {
-    href: '#projects' , label: "Projects"
-  },
-
-  //NEW LINKS : 3/17/26 
-  //2 NEW LINKS : 1, #INTERESTS . 2, #CURRENTLY
-  {
-    href: "#interests", label: "About Me++"
-  },
-{
-  href: "#currently", label: "Curr_Commits"
-},
-
-{
-    href: '#contact' , label: "Contact"
-
-  },
-]
-
-const PROJECTS = [
-   {
-    id: 1,
-    name: "For The Culture - APRIL 26",
-    description: "In New York City, many fundamental resources, such as health centers, food banks, and transportation, are predominantly documented in English, creating a hurdle for the city's vast non-English speaking population. This website was built to centralize these resources in a way that is both intuitive and inclusive. I worked on the frontend with our team member Islam and individually on the backend for the map page! This includes the overall functionality for toggling between maps. I also connected the open-source data of the food banks and bus routes!",
-    github:"https://hunter-hacks-2026.onrender.com/",
-    tag:["HunterHacks26","Gemini 2.5 API","React", "Render","Gemini Maps API", "Firebase"],
-    color:'#FF3CAC'
-  },
-  {
-    id: 2,
-    name: "FlowFix",
-    //update w details
-    description: "Architected along with group members a scalable full-stack system for a capstone group project, selecting React.js, Node.js, NoSQL, and an external AI/ML API to support growth and modular extensibility • Established a GitHub Actions CI/CD pipeline from prototype through final release, automating testing and deployment to GitHub Pages on every push to main and enabling consistent incremental feature delivery",
-    github: "https://github.com/Leilamoumou/flowfix-capstone",
-    tag: ["Capstone","CI/CD","HTML","CSS","Javascript","Firebase","Firestore","NoSQL","GEMINI API"],
-    color: '#3cb4ff'
-  }
-   ,{
-    id: 3,
-    name: "Empire Mimikatz Kerberos Attack Forensics - JULY 25",
-    //update w details
-    description: "Conducted forensic analysis of an Empire/Mimikatz Kerberos credential harvesting attack, analyzing 2,480 network events in Splunk to identify C2 patterns, detect DCSync/DRSUAPI abuse across 4 compromised workstations, and map TTPs to MITRE ATT&CK framework (T1558.003, T1078, T1071.001).",
-   //need to properly link the material.
-    github: "https://github.com/Leilamoumou/flowfix-capstone",
-    tag: ["CodePath","Wireshark","Splunk","Catalyst", "Virus Total"],
-    color: '#FF3CAC'
-  },
-  
-]
-
-const CURRENT=[
-  {
-    id: 1,
-    name: "MeowCode",
-    //update w details
-    description: "a personal project i am looking forward to updating on!!",
-    github: "https://github.com/Leilamoumou/Meowcode",
-    tag: "Personal Project",
-    color: '#3cb4ff'
-  }
-]
-
-// NAVBAR
-function Navbar(){
+function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-    useEffect(()=> {
-          const onScroll = () => setScrolled(window.scrollY > 20)
-          window.addEventListener("scroll", onScroll)
-          return () => window.removeEventListener("scroll", onScroll)   
-    }, 
-  [])
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener("scroll", onScroll)
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
-  return(
+  const links = Object.entries(SECTIONS).filter(([key]) => VISIBLE[key])
+
+  return (
     <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-    <span className= "navbar__logo">LM<span className="navbar__dot">.</span></span>
-    <ul className="navbar__links">
-      {NAV_LINKS.map(({  href, label}) => (
-        <li key={href}>
-          <a href={href} className="navbar__link">{label}</a>
-        </li>
-      ))}
-    </ul>
+      <a href="#top" className="navbar__logo">
+        LM<span className="navbar__dot">.</span>
+      </a>
+      <ul className="navbar__links">
+        {links.map(([key, s]) => (
+          <li key={key}>
+            <a href={`#${s.id}`} className="navbar__link">{s.nav}</a>
+          </li>
+        ))}
+      </ul>
     </nav>
   )
 }
 
-function Hero(){
+function Hero() {
   return (
-    <section id="about" className="hero">
-      <div className= "hero__bg-blob blob1"/>
-      <div className= "hero__bg-blob blob2"/>
-      <div className= "hero__bg-blob blob3"/>
+    <section id="top" className="hero">
+      <div className="hero__bg-blob blob1" />
+      <div className="hero__bg-blob blob2" />
+      <div className="hero__bg-blob blob3" />
 
       <div className="hero__content">
-        <h1 className= "hero__name">
-        
-          Leila Moumou <br />
-          </h1>
-          <div className="hero__tags">
-            <span className="tag tag--pink">Software Engineer</span>
-            <span className="tag tag--pink">CS '26 Grad</span>
-          </div>
-           <p className="hero__bio">
-                     As of Fall '26, I'm an AI-Native Software Engineer @ Accenture, and I'm
-                      currently working on a few of my personal projects in my free time!
-        </p>
-       
- <div className="hero__ctas">
-    <a href="#projects" className="hero__cta">See My Work Here!→</a>
-    <a href="#currently" className="hero__cta">Check Out What I'm Currently Up To→</a>
-</div>
+        <h1 className="hero__name">{HERO.name}</h1>
+        <div className="hero__tags">
+          {HERO.tags.map((t) => (
+            <span key={t} className="tag tag--pink">{t}</span>
+          ))}
+        </div>
+        <p className="hero__bio">{HERO.bio}</p>
+        <div className="hero__ctas">
+          {HERO.ctas.map((c) => (
+            <a key={c.href} href={c.href} className="hero__cta">{c.label}</a>
+          ))}
+        </div>
       </div>
       <div className="hero__deco">
         <div className="deco-ring" />
@@ -127,152 +73,173 @@ function Hero(){
   )
 }
 
-function ProjectCard ({ project }){
+function SectionTitle({ children, dot = "." }) {
   return (
-        <div className="project-card" style={{"--accent": project.color}}>
-          <span className="project-card__tag">
-              {Array.isArray(project.tag) ? project.tag.join(" · ") : project.tag}
-           
-            </span>
-          <h3 className="project-card__name">
-        {project.name}
-          </h3>
-          <p className="project-card__desc">
-            
-            {project.description}
+    <h2 className="section-title">
+      {children} <span className="section-title__dot">{dot}</span>
+    </h2>
+  )
+}
 
-          </p>
-          <a
-          href={project.github}
-          className= "project-card__link"
-          target= "_blank"
-          rel="noreferrer"
-          >
-          
-            View on GitHub ↗
-             </a>
+// Shared by Projects and Latest Commits
+function Card({ item }) {
+  const meta = [item.date, ...(item.tags ?? [])].filter(Boolean)
+  return (
+    <article className="card" style={{ "--accent": item.color }}>
+      {meta.length > 0 && <span className="card__tag">{meta.join(" · ")}</span>}
+      <h3 className="card__name">{item.name}</h3>
+      <p className="card__desc">{item.description}</p>
+      {item.links?.length > 0 && (
+        <div className="card__links">
+          {item.links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="card__link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {l.label} ↗
+            </a>
+          ))}
         </div>
+      )}
+    </article>
+  )
+}
+
+function Interests() {
+  return (
+    <section id={SECTIONS.interests.id} className="section">
+      <SectionTitle>{SECTIONS.interests.title}</SectionTitle>
+      {INTERESTS.map((p, i) => (
+        <p key={i} className="interests__bio">{p}</p>
+      ))}
+    </section>
   )
 }
 
 function Projects() {
   return (
-    <section id= "projects" className="projects">
-      <h2 className="section-title">
-        Projects <span className="section-title__dot">.</span>
-      </h2>
-      <div className="projects__grid">
-        {PROJECTS.map(p => <ProjectCard key={p.id} project={p} /> )}
+    <section id={SECTIONS.projects.id} className="section">
+      <SectionTitle>{SECTIONS.projects.title}</SectionTitle>
+      <div className="card-grid">
+        {PROJECTS.map((p) => <Card key={p.name} item={p} />)}
       </div>
     </section>
+  )
+}
+
+function Currently() {
+  return (
+    <section id={SECTIONS.currently.id} className="section">
+      <SectionTitle>{SECTIONS.currently.title}</SectionTitle>
+      <p className="section__sub">
+        {CURRENTLY.intro} (last updated {CURRENTLY.lastUpdated})
+      </p>
+      <div className="card-grid">
+        {CURRENTLY.items.map((c) => <Card key={c.name} item={c} />)}
+      </div>
+    </section>
+  )
+}
+
+function ContactForm() {
+  const [status, setStatus] = useState("idle") // idle | sending | sent | error
+  const enabled = Boolean(CONTACT.formspreeId)
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    const form = e.currentTarget
+    setStatus("sending")
+    try {
+      const res = await fetch(`https://formspree.io/f/${CONTACT.formspreeId}`, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      form.reset()
+      setStatus("sent")
+    } catch {
+      setStatus("error")
+    }
+  }
+
+  if (status === "sent") {
+    return <p className="contact__status contact__status--ok">Thanks! Your message was sent. ✨</p>
+  }
+
+  return (
+    <form className="contact__form" onSubmit={handleSubmit}>
+      <fieldset disabled={!enabled || status === "sending"}>
+        <label className="contact__field">
+          Name
+          <input name="name" type="text" autoComplete="name" required maxLength={100} />
+        </label>
+        <label className="contact__field">
+          Email
+          <input name="email" type="email" autoComplete="email" required maxLength={200} />
+        </label>
+        <label className="contact__field contact__field--full">
+          Message
+          <textarea name="message" rows={5} required maxLength={5000} />
+        </label>
+        {/* Honeypot: hidden from people, bots fill it and Formspree drops the submission */}
+        <input type="text" name="_gotcha" className="contact__honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        <button type="submit" className="contact__btn contact__btn--send">
+          {!enabled ? "Contact form coming soon" : status === "sending" ? "Sending…" : "Send message ✉"}
+        </button>
+      </fieldset>
+      {status === "error" && (
+        <p className="contact__status contact__status--err">
+          Something went wrong. Please try again, or reach me on LinkedIn.
+        </p>
+      )}
+    </form>
   )
 }
 
 function Contact() {
-  return(
-    <section id="contact" className="contact">
-      <h2 className="section-title">
-        Let's Connect <span className='section-title__dot'>!</span>
-      </h2>
-      <p className="contact__sub"> I'm open for opportunities to grow and learn through new faces!</p>
-    <div className="contact__links">
-      <a href="mailto:moumoul2679@gmail.com" className= " contact__btn contact__btn--email">
-          Gmail ✉
-        </a>
+  return (
+    <section id={SECTIONS.contact.id} className="section contact">
+      <SectionTitle dot="!">{SECTIONS.contact.title}</SectionTitle>
+      <p className="section__sub">{CONTACT.subtitle}</p>
+      <ContactForm />
+      <div className="contact__links">
         <a
-          href="https://linkedin.com/in/leila-moumou"
+          href={CONTACT.linkedin}
           className="contact__btn contact__btn--linkedin"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           My LinkedIn ↗
         </a>
-    </div>
-    </section>
-  )
-}
-
-//function interests and current
-function CurrentCard ({ current }){
-  return (
-        <div className="currently-card" style={{"--accent": current.color}}>
-          <span className="current-card__tag">
-              {Array.isArray(current.tag) ? current.tag.join(" · ") : current.tag}
-            </span>
-          <h3 className="current-card__name">
-        {current.name}
-          </h3>
-          <p className="current-card__desc">
-            
-            {current.description}
-
-          </p>
-          <a
-          href={current.github}
-          className= "currently-card__link"
-          target= "_blank"
-          rel="noreferrer"
-          >
-          
-            Check it out ↗
-             </a>
-        </div>
-  )
-}
-function Interests(){
-  return(
-    <section id= "interests"  className="interests">
-        <h1 className="section-title">
-        About Me++ <span className="section-title__dot">.</span>
-      </h1>
-      <p className="interests__bio">
-        .
-      </p>
-    </section>
-
-   
-  )
-}
-function Currently(){
-  return (
-    <section id="currently" className="currently">
-       <h1 className="section-title">
-        My Latest Commits <span className="section-title__dot"></span>
-      </h1>
-      <p>
-        I update my portfolio every other week, check out my most recent commits :3 (last updated 5/4/26)!
-      </p>
-       <div className="currently__grid">
-        {CURRENT.map(c => <CurrentCard key={c.id} current={c} />)}
       </div>
     </section>
-
-
   )
 }
 
-function Footer(){
-  return ( 
+function Footer() {
+  return (
     <footer className="footer">
-      <span>
-         Developed by Leila Moumou © {new Date().getFullYear()}
-      </span>
+      <span>{FOOTER} © {new Date().getFullYear()}</span>
     </footer>
   )
 }
 
-function App(){
-  return(
+function App() {
+  return (
     <>
-    <Navbar />
-    <main>
-      <Hero  />
-       <Interests />
-          <Projects  />
-       <Currently />
-       <Contact />
-    </main>
-    <Footer />
+      <Navbar />
+      <main>
+        <Hero />
+        {VISIBLE.interests && <Interests />}
+        {VISIBLE.projects && <Projects />}
+        {VISIBLE.currently && <Currently />}
+        <Contact />
+      </main>
+      <Footer />
     </>
   )
 }

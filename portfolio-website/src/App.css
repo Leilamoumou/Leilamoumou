@@ -1,7 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap');
 
 
-#root {
+/* Theme variables (defined on :root so body can use them too) */
+:root {
+  color-scheme: dark;
   --bg: #0a0a0f;
   --surface: #13131a;
   --border: rgba(255,255,255,0.08);
@@ -135,7 +137,7 @@ ul{
 .hero__content {
   position: relative;
   z-index: 2;
-  max-width: 700px;
+  max-width: 860px;
   animation: fadeUp 0.8s ease both;
 }
 
@@ -149,10 +151,7 @@ ul{
 
 .hero__name {
   font-family: var(--font-display);
-  font-size: clamp(4rem, 10vw, 8rem);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  font-size: clamp(3rem, 10vw, 8rem);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.03em;
@@ -194,8 +193,8 @@ ul{
   max-width: 520px;
   margin-bottom: 2.5rem;
 }
-.hero_ctas{
-
+.interests__bio { max-width: 720px; margin-bottom: 1.25rem; }
+.hero__ctas {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -262,7 +261,8 @@ ul{
 }
 
 /* Sections Style */
-.projects, .contact, .interests, .currently {
+.section {
+  scroll-margin-top: 4rem;
   padding: 6rem 4rem;
   position: relative;
 }
@@ -277,16 +277,25 @@ ul{
 
 .section-title__dot { color: var(--yellow); }
 
+.section__sub {
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: -2rem 0 2.5rem;
+}
+
 
 /*  Projects  */
 
-.projects__grid, .currently__grid {
+.card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 1.5rem;
 }
 
-.project-card, .currently-card {
+.card {
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -296,7 +305,7 @@ ul{
   transition: transform 0.25s, border-color 0.25s;
 }
 
-.project-card::before, .currently-card:before {
+.card::before {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -304,13 +313,13 @@ ul{
   background: var(--accent, var(--pink));
 }
 
-.project-card:hover, .currently-card:hover {
+.card:hover {
   transform: translateY(-6px);
   border-color: var(--accent, var(--pink));
 }
 
-.project-card__tag, .currently-card__tag {
-  display: inline-block;
+.card__tag {
+  align-self: flex-start;
   padding: 0.2rem 0.6rem;
   background: rgba(255,255,255,0.06);
   border-radius: 4px;
@@ -321,7 +330,7 @@ ul{
   margin-bottom: 1rem;
 }
 
-.project-card__name, .currently-card__name {
+.card__name {
   font-family: var(--font-display);
   font-size: 1.7rem;
   font-weight: 800;
@@ -329,21 +338,24 @@ ul{
   letter-spacing: -0.02em;
 }
 
-.project-card__desc, .currently-card__desc {
+.card__desc {
+  flex: 1;
   color: var(--muted);
   line-height: 1.65;
   margin-bottom: 1.5rem;
   font-size: 0.95rem;
 }
 
-.project-card__link, .currently-card__link {
+.card__links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+.card__link {
   color: var(--accent, var(--pink));
   font-weight: 500;
   font-size: 0.9rem;
   transition: opacity 0.2s;
 }
 
-.project-card__link:hover, .currently-card__link::hover { opacity: 0.7; }
+.card__link:hover { opacity: 0.7; }
 
 
 /*  Contact  */
@@ -351,13 +363,6 @@ ul{
 .contact {
   background: var(--surface);
   border-top: 1px solid var(--border);
-}
-
-.contact__sub {
-  color: var(--muted);
-  font-size: 1.1rem;
-  margin-bottom: 2.5rem;
-  margin-top: -2rem;
 }
 
 .contact__links {
@@ -376,16 +381,66 @@ ul{
   letter-spacing: 0.02em;
 }
 
-.contact__btn--email {
+.contact__btn--send {
+  border: none;
+  cursor: pointer;
   background: var(--yellow);
   color: #0a0a0f;
   box-shadow: 0 0 20px rgba(255,225,53,0.3);
 }
 
-.contact__btn--email:hover {
+.contact__btn--send:hover:not(:disabled) {
   transform: translateY(-3px);
   box-shadow: 0 0 35px rgba(255,225,53,0.5);
 }
+
+.contact__btn--send:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.contact__form { max-width: 720px; margin-bottom: 2rem; }
+
+.contact__form fieldset {
+  border: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.contact__field--full, .contact__btn--send { grid-column: 1 / -1; justify-self: start; }
+.contact__field--full { justify-self: stretch; }
+
+.contact__field input, .contact__field textarea {
+  font: inherit;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  resize: vertical;
+}
+
+.contact__field input:focus, .contact__field textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+.contact__honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.contact__status { margin-top: 1rem; font-weight: 500; }
+.contact__status--ok { color: var(--cyan); margin-bottom: 2rem; }
+.contact__status--err { color: var(--pink); }
 
 .contact__btn--linkedin {
   background: transparent;
@@ -418,9 +473,17 @@ ul{
 
 /*  Responsiveness */
 @media (max-width: 768px) {
-  .navbar { padding: 1.2rem 1.5rem; }
-  .navbar__links { gap: 1.2rem; }
-  .hero { padding: 7rem 1.5rem 3rem; }
+  .navbar { padding: 1rem 1.5rem; flex-wrap: wrap; gap: 0.6rem; background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); }
+  .navbar__links { gap: 0.9rem; width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .navbar__link { font-size: 0.72rem; letter-spacing: 0.03em; }
+  .hero { min-height: auto; padding: 8.5rem 1.5rem 4rem; }
   .hero__deco { display: none; }
-  .projects, .contact { padding: 4rem 1.5rem; }
+  .section { padding: 4rem 1.5rem; scroll-margin-top: 6rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .contact__form fieldset { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
